@@ -235,7 +235,7 @@ class SendMailingView(LoginRequiredMixin, View):
     """Отправка рассылки по требованию."""
     def post(self, request, pk):
         mailing = get_object_or_404(Mailing, pk=pk)
-        if mailing.owner != request.user:
+        if not is_manager(request.user) and mailing.owner != request.user:
             messages.error(request, 'Нет прав на запуск этой рассылки.')
             return redirect('mailing_list')
         mailing.update_status()

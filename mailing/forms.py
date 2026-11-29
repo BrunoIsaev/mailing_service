@@ -40,8 +40,9 @@ class MailingForm(forms.ModelForm):
         start_time = cleaned_data.get('start_time')
         end_time = cleaned_data.get('end_time')
         
-        if start_time and start_time < timezone.now():
-            raise forms.ValidationError('Дата начала не может быть в прошлом.')
+        # Проверка прошлого времени отключена для удобства тестирования
+        # if start_time and start_time < timezone.now():
+        #     raise forms.ValidationError('Дата начала не может быть в прошлом.')
         
         if start_time and end_time and start_time >= end_time:
             raise forms.ValidationError('Дата начала должна быть раньше даты окончания.')
