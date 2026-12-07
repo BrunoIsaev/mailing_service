@@ -19,18 +19,58 @@
 - Пользователь управляет только своими клиентами, сообщениями и рассылками
 - Менеджер просматривает все данные, список пользователей, блокирует пользователей и отключает рассылки
 - Страница статистики: успешные и неуспешные попытки, количество рассылок
-- Серверное кеширование (low-level cache) и клиентское кеширование (Cache-Control)
+- Серверное кеширование (Redis в Docker, locmem без Docker) и клиентское кеширование (Cache-Control)
 
 ## Стек
 
-- Python 3.14, Django 6.1
-- SQLite
+- Python 3.10, Django 6.1
+- PostgreSQL
+- Redis (кеш)
+- Docker и Docker Compose
 - HTML/CSS (шаблоны Django)
 
-## Запуск
+## Запуск без Docker
 
+1. Создайте виртуальное окружение и установите зависимости:
+   python3 -m venv venv
+   source venv/bin/activate
+   pip install -r requirements.txt
 
-Открыть http://127.0.0.1:8000/
+2. Скопируйте пример настроек и заполните значения:
+   cp .env.example .env
+
+3. Примените миграции:
+   python manage.py migrate
+
+4. Создайте суперпользователя:
+   python manage.py createsuperuser
+
+5. Запустите сервер:
+   python manage.py runserver
+
+Откройте http://127.0.0.1:8000/
+
+## Запуск через Docker
+
+1. Скопируйте пример настроек:
+   cp .env.example .env
+
+2. Запустите все сервисы одной командой:
+   docker-compose up --build -d
+
+3. Примените миграции:
+   docker-compose exec web python manage.py migrate
+
+4. Создайте суперпользователя:
+   docker-compose exec web python manage.py createsuperuser
+
+5. Откройте http://127.0.0.1:8000/
+
+Остановка сервисов:
+docker-compose down
+
+Остановка с удалением данных:
+docker-compose down -v
 
 ## Тестовые роли
 
